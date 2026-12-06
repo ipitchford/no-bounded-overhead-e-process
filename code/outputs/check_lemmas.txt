@@ -1,0 +1,10 @@
+R1 central binomial bound holds for 1 <= m <= 600
+R2 local bound holds for 16 <= n <= 600; smallest value of 64 n P(S_n=x)^2 is 14.9974 at n=576, x=-24 (needs >= 1)
+R3 fourth moment E S_n^4 = 3n^2 - 2n holds for 1 <= n < 200
+R4 one-sided spread holds for 1 <= n <= 600; smallest probability 0.1875 at n=5 (needs >= 0.09375)
+R5 cosh(1) - 1 <= 0.543081 < 1, hence cosh(lam) - 1 <= lam^2 on (0,1]
+C1 drift identity and bounds hold for |a| <= 30
+C2, C3, C4 hold on all paths, 1 group(s), horizon 10 (18434 head/tail pairs)
+C2, C3, C4 hold on all paths, 2 group(s), horizon 6 (30948 head/tail pairs)
+C2, C3, C4 hold on all paths, 3 group(s), horizon 5 (44790 head/tail pairs)
+ALL CHECKS PASSED.

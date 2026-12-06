@@ -1,0 +1,21 @@
+name: Research integrity
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: |
+          sha256sum -c SHA256SUMS
+          for c in check_lemmas check_novelty illustrate selftest_fail; do
+            python -I -B -O code/$c.py > code/outputs/$c.txt
+          done
+          sha256sum -c SHA256SUMS

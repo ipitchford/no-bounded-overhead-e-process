@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0",
+  "contributionMap": [
+    {
+      "unit": "statement",
+      "claim": "Pointwise divergence for fixed processes, logarithmic minimax delay and regret under the frequency bound",
+      "paperLocation": "Theorems 2–4",
+      "searches": [
+        {
+          "date": "2026-12-06",
+          "query": "e-process stopping overhead sparse levels minimax regret",
+          "corpus": "Evidence Press, arXiv and web"
+        }
+      ],
+      "closestPriorWork": "Parent Papers 9–10 and Corenflos Proposition 3(i)",
+      "verdict": "new-in-bounded-search"
+    },
+    {
+      "unit": "method",
+      "claim": "Charge each null at its first inclusion, then control log deficit on high-probability events",
+      "paperLocation": "Sections 3–6",
+      "searches": [
+        {
+          "date": "2026-12-06",
+          "query": "stopped null mixtures duality, sparse independent blocks and random times",
+          "corpus": "Evidence Press, arXiv and web"
+        }
+      ],
+      "closestPriorWork": "Koolen and Grünwald Theorem 5 and Corenflos Lemma 1",
+      "verdict": "partially-known-cited"
+    }
+  ],
+  "sourcesReadInFull": [
+    {
+      "citation": "Scientific inference under limits on evidence and measurement, Papers 9 and 10",
+      "usedFor": "Open question, hypotheses, upper bounds and group invariance",
+      "readWhat": "Full cited work including Open question, hypotheses, upper bounds and group invariance",
+      "date": "2026-12-06",
+      "evidenceLocator": "https://doi.org/10.5281/zenodo.24846372"
+    },
+    {
+      "citation": "Corenflos, arXiv:2611.11874v2",
+      "usedFor": "Propositions 1, 3 and S4 and horizon regret",
+      "readWhat": "Full cited work including Propositions 1, 3 and S4 and horizon regret",
+      "date": "2026-12-06",
+      "evidenceLocator": "https://arxiv.org/abs/2611.11874v2"
+    },
+    {
+      "citation": "Koolen and Grünwald",
+      "usedFor": "Finite-horizon duality, Theorem 5 and Appendix A",
+      "readWhat": "Full cited work including Finite-horizon duality, Theorem 5 and Appendix A",
+      "date": "2026-12-06",
+      "evidenceLocator": "https://doi.org/10.1016/j.ijar.2021.09.010"
+    }
+  ],
+  "limitationTriage": [
+    {
+      "limitation": "Sparse levels",
+      "closingQuestion": "Can bounded delay recur?",
+      "triedOrSearched": "Separated blocks and maximal inequality",
+      "cheap": true,
+      "estimatedCost": "short proof",
+      "decision": "CLOSED",
+      "reasonOpen": "",
+      "whyNotClosedNow": "Finite computations cannot establish the asymptotic extension."
+    },
+    {
+      "limitation": "Exact rates and thresholds",
+      "closingQuestion": "Can one improve flip and localization bounds for sharp constants or fast-decaying frequencies?",
+      "triedOrSearched": "Compared the fixed-horizon and stopping bounds in Section 10",
+      "cheap": false,
+      "estimatedCost": "open research",
+      "decision": "OPEN",
+      "reasonOpen": "Requires a new argument beyond the stated model or bounds.",
+      "whyNotClosedNow": "Finite computations cannot establish the asymptotic extension."
+    },
+    {
+      "limitation": "Other models",
+      "closingQuestion": "Does the proof cover Gaussian increments or classify all nulls?",
+      "triedOrSearched": "Checked dependence on bounded increments and group counts",
+      "cheap": false,
+      "estimatedCost": "open research",
+      "decision": "OPEN",
+      "reasonOpen": "Requires a new argument beyond the stated model or bounds.",
+      "whyNotClosedNow": "Finite computations cannot establish the asymptotic extension."
+    }
+  ],
+  "extensionScout": {
+    "by": "Internal research and revision sessions",
+    "date": "2026-12-06",
+    "proposals": [
+      "Test sparse subsequences"
+    ],
+    "actions": [
+      "Proved pointwise divergence in Theorem 2"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite the version DOI."
+title: "No single e-process serves every confidence level within a bounded number of observations of the optimal test"
+authors:
+  - name: Anonymous
+version: 0.1.0-candidate
+doi: 10.5281/zenodo.24906384
+date-released: 2026-12-06

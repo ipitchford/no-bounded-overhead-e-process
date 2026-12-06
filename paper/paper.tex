@@ -1,0 +1,571 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Q}{Q}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cF}{\mathcal{F}}
+\emergencystretch=3em
+\newcommand{\Ov}{\mathrm{Ov}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{No single e-process serves every confidence level within a bounded number of observations of the optimal test\\[4pt]
+\large A logarithmic price, in general, for a compact composite null}
+\author{Anonymous}
+\date{6 December 2026 · DOI 10.5281/zenodo.24906384\\[3pt]{\small Unrefereed candidate. Follows Paper~9 of the Evidence Press collection\\ \emph{Scientific inference under limits on evidence and measurement}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An e-process is a running measure of evidence valid at arbitrary stopping times for the full observation history, including independent randomization. At error probability $e^{-L}$, its mean time to first cross $e^L$ can be compared with the optimal mean stopping time at that level. Can one process keep the difference in mean stopping times bounded at every level? We give a negative answer in an independent labeled-coin model with a simple alternative and a compact family of one-observation null laws. With infinitely many positive-frequency groups, the difference for each fixed e-process tends to infinity as $L\to\infty$. With finitely many groups a bounded difference is attainable. For frequencies bounded below by a power law, the smallest achievable worst-case difference over $[L,2L]$ has order $\log L$, matching a known upper bound. No universal divergent rate holds at every level. The same model gives logarithmic minimax loss of expected log evidence over fixed horizons under the power-law condition. The proof bounds the total expected evidence charged to rivals when they first enter data-dependent sets. Widely separated levels and closely spaced levels give different consequences of this bound.
+\end{abstract}
+
+\section{The question in plain terms}
+
+\paragraph{Who should care.} Anyone who monitors accumulating data and wants to stop early: a trial statistician, an engineer running an online experiment, a scientist testing a model against a family of rivals. Two kinds of procedure are on offer. A \emph{level-specific test} is designed for one required confidence, say an error probability of at most $e^{-L}$, and can be tuned to stop as early as possible for that $L$. An \emph{e-process} is a single running number, a measure of evidence against the null, with a stronger guarantee: under every null law its expected value is at most one at every stopping time, however the stopping time is chosen. Rejecting when it first reaches $e^{L}$ gives a valid test at every level $L$ simultaneously, the evidence can be reported at any moment, and the same process supports decisions at several thresholds. The question is what this flexibility costs in observations.
+
+\paragraph{What was known.} Paper~9 of the collection \cite{EP} (``From fixed-sample evidence to optimal stopping'') compares the mean stopping time of an e-process with the infimum mean stopping time $V(L)$ among \emph{all} tests valid at level $L$. Its Theorem~1 exhibits one e-process, built by a standard calibration device, whose crossing time exceeds $V(L)$ by at most $C\log(2+L)$ observations, for an arbitrary null. Its Proposition~8 shows that this particular process really does lose a logarithm, even against a single rival. The paper then states that whether \emph{another} process valid under arbitrary stopping can lose only $O(1)$ in general ``remains open'', and that ``a general $O(1)$ bound, or a matching lower bound, for processes valid under arbitrary stopping is not established''. The collection lists this as a next project: find a general bounded-overhead e-process under the hypotheses of Paper~9's Theorem~2, or show that none exists.
+
+\paragraph{What this paper shows.} None exists. The example is the collection's own labeled-coin model (Paper~10 of \cite{EP}), which satisfies the hypotheses of Paper~9's Theorem~2 for every choice of group frequencies. A coin is drawn from one of many groups and tossed. Under the alternative every coin is fair. Under the null every group has a bias of known size but unknown direction. The number and frequencies of the groups determine the cost.
+\begin{itemize}
+\item with infinitely many groups, the mean delay relative to the optimum tends to infinity for each fixed e-process (Theorem~\ref{thm:unbounded});
+\item if the group frequencies decay no faster than a power law, every e-process loses at least a constant times $\log L$ observations somewhere in every late range of levels $[L,2L]$ (Theorem~\ref{thm:log}), which matches the order of Paper~9's upper bound;
+\item with finitely many groups a simple e-process does lose only a bounded number (Theorem~\ref{thm:finite}).
+\end{itemize}
+In this model a level-specific test loses only $O(1)$: Paper~10 shows that the direct threshold rule $T_L$ is within a bounded number of observations of optimal at each level, and for a single level $L$ the process $e^L\one\{n\ge T_L\}$ is even an e-process. So validity at all stopping times is not costly by itself. The loss is the price of asking \emph{one} such process to serve \emph{every} confidence level, and for power-law frequencies that price is logarithmic in order.
+
+\paragraph{Why it happens.} A rival specifies a bias direction for each group. As the data accumulate, the groups with clear sample imbalances can favour different rivals. The stopping-time guarantee lets us charge each rival only once, when it first enters a set selected from the data. At $r$ suitably chosen times, newly selected rivals have substantial posterior mass on events of high probability. At one of those times the ratio of the process to the fixed-time optimum has small expectation \emph{restricted to that time's event}. Rare outcomes can keep the unrestricted mean ratio high. Their contribution to the expected log gain is bounded, however, leaving a log evidence deficit of order $\log r$. Section~\ref{sec:heuristic} explains how the deficit translates into a delay in mean stopping time.
+
+\paragraph{What is not claimed.} The lower bounds are asymptotic, with unoptimised and very large thresholds; they say nothing about small samples. The logarithmic rate concerns the worst level in $[L,2L]$. Pointwise divergence has no universal rate and its threshold can depend on the process. The constants in the upper and lower logarithmic bounds do not match. The result concerns one family of models; it shows that no general bounded-overhead guarantee exists under the stated hypotheses, and does not classify the nulls for which one does.
+
+\paragraph{Relation to earlier work.} Corenflos \cite{Cor} studies minimax regret $\Gamma_T$, the worst loss of expected log evidence relative to fixed-time optima up to horizon $T$, minimized over processes. Proposition~1(ii) gives $\Gamma_T\le\log(T+1)$. In a Gaussian location model with smaller alternative variance, Theorem~1 gives iterated-logarithmic regret for a composite alternative of unknown location. Proposition~3(i) gives that order even for one specified Gaussian mixture law in the stated mixing-variance regime. The observations then share a random location and are dependent. For each known-location i.i.d.\ alternative in that smaller-variance model, Proposition~S4(i) gives zero regret.
+
+Our example has one specified \emph{i.i.d.} alternative and a compact family of one-observation nulls. Under the frequency lower bound of Theorem~\ref{thm:log}, horizon regret has order $\log T$. More importantly, the optimal worst-level excess in \emph{mean stopping time} on $[L,2L]$ has order $\log L$. A fixed-horizon regret bound alone does not imply this additive delay. Our argument uses a comparison at random crossing times. It mixes individually stopped null laws, an idea related to the finite-alphabet, finite-horizon duality of Koolen and Gr\"unwald \cite[Thm.~5]{KG} and its use in \cite{Cor}.
+
+\paragraph{Two routes to validity.} Ramdas and Wang \cite[Sec.~7.9]{RW} mix fixed-time e-variables over time. Choe and Ramdas \cite{CR} start with an e-process valid for a coarser filtration and apply an adjuster to its running maximum to obtain validity for a finer filtration. Fixed-time validity alone does not meet that premise. In the coin model $e^{Z_n}$ is valid on the filtration of events invariant under reversing all tosses in any group. Paper~10 of \cite{EP} (Theorem~3) shows this validity and rules out a constant rescaling for the full filtration with infinitely many groups. Our lower bounds cover \emph{every} process valid for the full history. See \cite{RRLK,RW,LRR} for background and \cite{WSJ,DS} for first-order rates in sequential testing.
+
+\paragraph{Roadmap.} Section~\ref{sec:results} sets out the model and states the four theorems. Section~\ref{sec:heuristic} gives the argument informally. Section~\ref{sec:novelty} proves the novelty inequality for an arbitrary null. Section~\ref{sec:tools} collects the facts about the coin model: how overshoot in evidence becomes overhead in time, and how often the favoured story changes. Sections~\ref{sec:proofB}--\ref{sec:finite} prove the theorems. Section~\ref{sec:checks} lists what was recomputed by machine, and Section~\ref{sec:open} states limits and open questions. The appendix proves three elementary random-walk facts with explicit constants.
+
+\section{Setting and results}\label{sec:results}
+
+\subsection{The labeled-coin model}
+
+There is a finite or countably infinite set of \emph{groups}, numbered $1,2,\dots$, with frequencies $p_j>0$, $\sum_jp_j=1$. Observations $O_n=(J_n,X_n)$, $n\ge1$, are independent and identically distributed: the label $J_n$ has law $(p_j)$ and the outcome $X_n\in\{-1,+1\}$. Fix a bias $\theta>0$ and put $d=\log\cosh\theta$.
+\begin{itemize}
+\item \emph{Alternative $\Q$.} The outcome is a fair coin, independent of the label.
+\item \emph{Null.} A sign pattern $s=(s_j)$, $s_j\in\{-1,+1\}$, gives the law $P_s$ under which $P_s(X=x\mid J=j)=e^{\theta s_jx}/(2\cosh\theta)$. The null is $\{P_s\}$ over all sign patterns.
+\end{itemize}
+Every rival is at the same Kullback--Leibler distance from the alternative: $\mathrm{KL}(\Q\|P_s)=d$. The family of one-observation null laws is compact in total variation and the one-observation log likelihood ratios are bounded, and Corollary~7(a) of Paper~9 \cite{EP} records that the hypotheses of that paper's Theorem~2 hold for every choice of frequencies. (We write $\theta$ for the bias and $L$ for the level; Paper~10 writes $b$ for the bias and Paper~9 writes $b$ for the level.)
+
+A procedure may use a random seed $U$, independent of the observations and with the same law under every hypothesis. Let $\cG_n$ be generated by $O_1,\dots,O_n$ and $U$. All stopping times and adapted processes refer to $(\cG_n)$. Write
+\begin{gather*}
+ N_{n,j}=\#\{i\le n:J_i=j\},\qquad S_{n,j}=\sum_{i\le n}X_i\one\{J_i=j\},\\
+ H_n=\sum_j\log\cosh(\theta S_{n,j}),\qquad Z_n=nd-H_n .
+\end{gather*}
+$Z_n$ is the optimal log evidence at a fixed sample size $n$ (Paper~10, Theorem~1(i); we use only the elementary facts in Section~\ref{sec:basic}). Let $a_n=\E_\Q Z_n$.
+
+\begin{definition}\label{def:all}
+(i) A stopping time $\tau$ is a \emph{valid test at level $L>0$} if $\Q(\tau<\infty)=1$ and $\sup_sP_s(\tau<\infty)\le e^{-L}$. $V(L)$ is the infimum of $\E_\Q\tau$ over such tests.
+
+(ii) An \emph{e-process} is a nonnegative adapted process $E=(E_n)_{n\ge0}$ with $\E_{P_s}[E_\tau\one\{\tau<\infty\}]\le1$ for every sign pattern $s$ and every stopping time $\tau$.
+
+(iii) For an e-process $E$ and $L>0$ let $\tau^E_L=\inf\{n:E_n\ge e^L\}$. Since $E_{\tau^E_L}\ge e^L$ on $\{\tau^E_L<\infty\}$, the definition gives $P_s(\tau^E_L<\infty)\le e^{-L}$ for every $s$. The \emph{overhead} of $E$ at level $L$ is
+\[
+ \Ov_E(L)=\E_\Q\tau^E_L-V(L)\in[0,\infty].
+\]
+
+(iv) The \emph{regret} of $E$ at time $t$ is $R_t(E)=\E_\Q[Z_t-\log E_t]\in[0,\infty]$, and $\Gamma_T=\inf_E\max_{0\le t\le T}R_t(E)$, the infimum over e-processes. This equals the minimax regret of \cite{Cor} in the present model: $e^{Z_t}$ is the fixed-horizon optimum, and the slightly larger class of e-processes used here (a random seed is allowed, and nothing is collected if one never stops) has the same minimax value; see (B6) and (B7) in Section~\ref{sec:basic}. The lower bounds of Theorem~\ref{thm:regret} are proved for the larger class.
+\end{definition}
+
+The direct rule $T_L=\inf\{n:Z_n\ge L\}$ is a valid test at level $L$ with $\E_\Q T_L\le V(L)+C_1$ (Paper~10, Theorem~1(ii); reproved with an explicit constant in Corollary~\ref{cor:C1}). It is level-specific: $e^{Z_n}$ is not an e-process.
+
+\subsection{Results}
+
+\begin{theorem}[Finitely many groups: bounded overhead]\label{thm:finite}
+Suppose there are $K<\infty$ groups. Then $E_n=e^{Z_n}/2^K$ is an e-process with $R_t(E)=K\log2$ for all $t$ and
+\[
+ \Ov_E(L)\le 2C_0+\frac{4(1+K\log2)}d\qquad\text{for all }L>0,
+\]
+where $C_0$ is the constant of Lemma~\ref{lem:fresh}. In particular $\Gamma_T\le K\log2$ for all $T$.
+\end{theorem}
+
+\begin{theorem}[Infinitely many groups: no bounded overhead]\label{thm:unbounded}
+Suppose there are infinitely many groups. For every $\Delta<\infty$ there is $L_\Delta<\infty$, depending only on $\theta$, $(p_j)$ and $\Delta$, such that for every e-process $E$ and every $L\ge L_\Delta$,
+\[
+ \sup_{L\le L'\le 2L}\Ov_E(L')>\Delta .
+\]
+Moreover, for each \emph{fixed} e-process $E$, $\Ov_E(L)\to\infty$ as $L\to\infty$. The threshold for this second assertion can depend on $E$.
+\end{theorem}
+
+\begin{theorem}[Power-law frequencies: the logarithm is necessary]\label{thm:log}
+Suppose $p_j\ge c_pj^{-\beta}$ for all $j\ge1$, with constants $c_p>0$ and $\beta>1$, and put $\gamma_\beta=\min\{\tfrac12,\tfrac2{2+\beta}\}$. For every $\varepsilon>0$ there is $L_\varepsilon<\infty$, depending only on $\theta$, $(p_j)$ and $\varepsilon$, such that for every e-process $E$ and every $L\ge L_\varepsilon$,
+\[
+ \sup_{L\le L'\le 2L}\Ov_E(L')\ \ge\ \frac{\gamma_\beta-\varepsilon}{d}\,\log L .
+\]
+\end{theorem}
+
+By Theorem~1 of Paper~9 there is an e-process with $\Ov_E(L)\le C\log(2+L)$ for all $L$, whenever the observations are independent and identically distributed, the alternative is specified and the optimal information rate is finite and positive, as it is here; Remark~\ref{rem:upper} gives a short proof for the coin model. So under power-law frequencies the smallest achievable worst-case overhead over $[L,2L]$ is of exact order $\log L$. The model with $p_j$ proportional to $j^{-2}$, used as an example in Paper~10, has $\gamma_\beta=\tfrac12$.
+
+\begin{theorem}[Fixed-horizon regret]\label{thm:regret}
+(a) With infinitely many groups, $\Gamma_T\to\infty$ as $T\to\infty$.
+
+(b) If $p_j\ge c_pj^{-\beta}$ for all $j\ge1$, with constants $c_p>0$ and $\beta>1$, then $\liminf_{T\to\infty}\Gamma_T/\log T\ge 2/(2+\beta)$.
+\end{theorem}
+
+Since $\Gamma_T\le\log(T+1)$ in general \cite[Prop.~1(ii)]{Cor} (see also Remark~\ref{rem:upper}), part~(b) shows that this general bound is sharp in order, for a compact family of one-observation null laws and a single independent and identically distributed alternative.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$\theta$, $d=\log\cosh\theta$ & bias size; information per observation against each rival\\
+$p_j$ & frequency of group $j$\\
+$S_{n,j}$, $N_{n,j}$ & signed total and number of outcomes from group $j$ by time $n$\\
+$Z_n=nd-H_n$ & optimal fixed-sample log evidence; $a_n=\E_\Q Z_n$\\
+$T_L$ & first $n$ with $Z_n\ge L$ (level-specific rule)\\
+$V(L)$ & smallest mean stopping time of a test valid at level $L$\\
+$\tau^E_L$, $\Ov_E(L)$ & first $n$ with $E_n\ge e^L$; its mean minus $V(L)$\\
+$\mu$, $M$, $\pi_n$ & uniform prior on sign patterns; mixture law; posterior at time $n$\\
+$C_0$, $C_1$ & constants of Lemma~\ref{lem:fresh} and Corollary~\ref{cor:C1}\\
+$n_*$ & time after which the evidence curve $a_n$ has slope at least $d/2$ (Section~\ref{sec:basic})\\
+\bottomrule
+\end{tabular}
+\caption{Notation.}
+\end{table}
+
+\section{Why it is true: the argument in outline}\label{sec:heuristic}
+
+Give every sign pattern equal prior weight, and let $M$ be the resulting mixture of null laws. A short calculation gives $dM/d\Q=e^{-Z_n}$ on the first $n$ observations, so $e^{Z_n}$ is the likelihood ratio of the alternative against the mixture, and the posterior over sign patterns is a product: group $j$ has sign $+1$ with probability $(1+\tanh(\theta S_{n,j}))/2$. A group whose total $S_{n,j}$ is a few units from zero is \emph{resolved}: the posterior is almost sure of its sign.
+
+\emph{One charge per rival.} Let $E$ be an e-process and fix times $\rho_1\le\dots\le\rho_r$. At time $\rho_i$ choose a set $A_i$ of sign patterns using the data so far, and let $B_i$ be the patterns in $A_i$ that were in no earlier set. For a given pattern $s$, stop at the first $\rho_i$ whose set contains $s$. This is a stopping time, so under $P_s$ the expected value of $E$ there is at most one. Averaging over $s$ and changing measure to $\Q$ turns this into
+\[
+ \sum_{i=1}^r\E_\Q\big[E_{\rho_i}e^{-Z_{\rho_i}}\,\pi_{\rho_i}(B_i)\big]\le1 .
+\]
+Each term is the ratio of the e-process to the fixed-time optimum, weighted by the posterior mass of the patterns that are \emph{new} at time $\rho_i$.
+
+\emph{Changing stories.} Write $U_i=E_{\rho_i}e^{-Z_{\rho_i}}$ on finite stops. Choose sets so that on an event $G_i$ of probability at least $1-\eta$ the new patterns have posterior mass at least $3/4$. The events can differ across times. The displayed inequality gives $\sum_i\E_\Q[U_i;G_i]\le4/3$, hence $\E_\Q[U_i;G_i]\le4/(3r)$ for some fixed $i$. Here the semicolon means multiplication by the indicator of the event. With $q=\Q(G_i)$, conditional Jensen gives $\E_\Q[-\log U_i;G_i]\ge q\log(3rq/4)$. The unrestricted mean ratio can equal one: take $E_n=1$ at deterministic times and use $\E_\Q e^{-Z_n}=1$. But $(\log U_i)^+\le U_i$, whose expectation on all finite stops is at most one by the single-time case of the lemma. Thus even the exceptional outcomes can offset at most one unit of expected log deficit.
+
+\emph{How many stories.} A group's total behaves like a random walk run at speed $p_j$. Between times $t$ and $t+g$ with $g\ll t$, a given group changes its resolved sign with probability of order $\sqrt{g/t}$: its total must be within about $\sqrt{p_jg}$ of zero at time $t$, and then cross. With $k$ groups that each receive many observations in a stretch of length $g$, some group flips with high probability once $k\sqrt{g/t}$ is large. If there are infinitely many groups one can take $k$ as large as needed, and so fit any number $r$ of mutually incompatible stories into the stretch from $t$ to $5t/4$. With power-law frequencies $r$ can be a power of $t$, which gives the logarithm.
+
+\emph{From evidence to time.} At a finite threshold crossing $\rho_i=\tau^E_{L_i}$ we have $X_i=Z_{\rho_i}-L_i\ge-\log U_i$. By (B5), $\E_\Q X_i^-\le1$ when the mean stopping time is finite. Combining the restricted bound with this control off $G_i$ gives a lower bound on $\E_\Q X_i$. Lemma~\ref{lem:overshoot} converts it into an overhead bound. For the quantitative rate, small overhead would place each random crossing near a known time with high probability. For pointwise divergence we instead select widely separated levels and use asymptotically independent group totals.
+
+\section{The novelty inequality}\label{sec:novelty}
+
+This section is general. Let $(\cG_n)_{n\ge0}$ be a filtration on a space of outcomes $\omega$, $\Q$ a probability law, and $\{P_s:s\in\Sigma\}$ a family of laws indexed by a measurable space $\Sigma$. Assume that for each $n$ there is a jointly measurable $\ell_n(s,\omega)\ge0$, $\cG_n$-measurable in $\omega$, with $P_s(G)=\E_\Q[\ell_n(s)\one_G]$ for $G\in\cG_n$. Let $\mu$ be a probability law on $\Sigma$. Put
+\[
+ m_n=\int\ell_n(s)\,\mu(ds),\qquad m_n\,\pi_n(B)=\int_B\ell_n(s)\,\mu(ds),
+\]
+so $m_n$ is the density of the mixture $M=\int P_s\,\mu(ds)$ on $\cG_n$ and $\pi_n$ the posterior. An e-process is as in Definition~\ref{def:all}(ii). A \emph{random set decided at a stopping time $\rho$} is a map $\omega\mapsto A(\omega)\subseteq\Sigma$, empty when $\rho=\infty$, such that $\{(\omega,s):\rho(\omega)=n,\ s\in A(\omega)\}$ is measurable for $\cG_n\otimes$ the sigma-field of $\Sigma$, for every $n$.
+
+\begin{lemma}[Novelty inequality]\label{lem:novelty}
+Let $E$ be an e-process, $\rho_1\le\rho_2\le\dots\le\rho_r$ stopping times, and $A_i$ a random set decided at $\rho_i$, for each $i$. Put $B_i=A_i\setminus\bigcup_{i'<i}A_{i'}$. Then
+\[
+ \sum_{i=1}^r\E_\Q\big[E_{\rho_i}\,m_{\rho_i}\,\pi_{\rho_i}(B_i)\,\one\{\rho_i<\infty\}\big]\le1 .
+\]
+\end{lemma}
+\begin{proof}
+Fix $s\in\Sigma$. Let $I_s=\min\{i:s\in A_i\}$, with $I_s=\infty$ if there is no such $i$, and $\nu_s=\rho_{I_s}$, with $\nu_s=\infty$ if $I_s=\infty$. We claim $\nu_s$ is a stopping time. For finite $n$,
+\[
+ \{\nu_s=n\}=\bigcup_{i=1}^r\Big(\{\rho_i=n,\ s\in A_i\}\cap\bigcap_{i'<i}\{s\notin A_{i'}\}\Big).
+\]
+The event $\{\rho_i=n,\ s\in A_i\}$ is in $\cG_n$, as a section of a product-measurable set. For $i'<i$ we have $\rho_{i'}\le\rho_i$, so on $\{\rho_i=n\}$ the event $\{s\in A_{i'}\}$ is the union over $n'\le n$ of $\{\rho_{i'}=n',\ s\in A_{i'}\}\in\cG_{n'}\subseteq\cG_n$. This proves the claim.
+
+Because $E$ is an e-process, $\E_{P_s}[E_{\nu_s}\one\{\nu_s<\infty\}]\le1$. The events $\{s\in B_i\}=\{I_s=i\}$ are disjoint in $i$, so
+\[
+ 1\ \ge\ \sum_{i=1}^r\sum_{n<\infty}\E_{P_s}\big[E_n\one\{\rho_i=n,\ s\in B_i\}\big]
+ =\sum_{i=1}^r\sum_{n<\infty}\E_\Q\big[\ell_n(s)E_n\one\{\rho_i=n,\ s\in B_i\}\big],
+\]
+the event being in $\cG_n$ by the same argument. Integrate over $\mu(ds)$ and exchange the order of integration (all terms are nonnegative): $\int\ell_n(s)\one\{s\in B_i\}\mu(ds)=m_n\pi_n(B_i)$ on $\{\rho_i=n\}$.
+\end{proof}
+
+With $r=1$ and $A_1=\Sigma$ on $\{\rho<\infty\}$ the lemma says $\E_\Q[E_\rho m_\rho\one\{\rho<\infty\}]\le1$, the familiar statement that an e-process is dominated on average by the likelihood ratio against any mixture of nulls. The gain is that with several times the same unit budget must cover all of them, as far as the sets $B_i$ are new. This mixes individually stopped null laws as in \cite{KG,Cor}. The finite-stop contribution can have mass below one. No duality theorem is needed.
+
+\begin{corollary}[A time at which the process is far behind]\label{cor:criterion}
+In the setting of Lemma~\ref{lem:novelty}, let $r\ge3$, $0<\eta\le\tfrac12$, and put $U_i=E_{\rho_i}m_{\rho_i}$. Suppose that for each $i$ there is an event $G_i\subseteq\{\rho_i<\infty\}$ with $\Q(G_i)\ge1-\eta$ on which $\pi_{\rho_i}(B_i)\ge\tfrac34$. Then for some $i$,
+\[
+ \E_\Q\big[-\log U_i\,;\,G_i\big]\ \ge\ (1-\eta)\log\frac{3(1-\eta)r}{4}.
+\]
+\end{corollary}
+\begin{proof}
+By the lemma $\sum_i\E_\Q[U_i;G_i]\le\tfrac43$, so $\E_\Q[U_i;G_i]\le4/(3r)$ for some $i$. If $\E_\Q[\log U_i\mid G_i]=-\infty$ there is nothing to prove. Otherwise Jensen's inequality gives $\Q(G_i)\exp\big(\E_\Q[\log U_i\mid G_i]\big)\le4/(3r)$, that is, with $q=\Q(G_i)$,
+\[
+ \E_\Q[-\log U_i;G_i]\ge q\log\frac{3rq}{4}.
+\]
+The function $q\mapsto q\log(3rq/4)$ is increasing for $q\ge4/(3re)$, and $1-\eta\ge\tfrac12>4/(9e)$.
+\end{proof}
+
+\section{Tools for the coin model}\label{sec:tools}
+
+\subsection{Basic identities}\label{sec:basic}
+
+Let $\mu$ be the uniform product law on sign patterns and $M=\int P_s\,\mu(ds)$.
+
+\begin{enumerate}
+\item[(B1)] \emph{Mixture and posterior.} On $\cG_n$, $dP_s/d\Q=\prod_je^{\theta s_jS_{n,j}}/\cosh^n\theta$. Averaging over independent signs, $m_n=dM/d\Q=\prod_j\cosh(\theta S_{n,j})/\cosh^n\theta=e^{-Z_n}$. The posterior $\pi_n$ is a product law with $\pi_n(s_j=\sigma)=(1+\sigma\tanh(\theta S_{n,j}))/2$ for $\sigma=\pm1$.
+\item[(B2)] \emph{Increments.} Since $u\mapsto\log\cosh(\theta u)$ is $\theta$-Lipschitz, $|H_{n+1}-H_n|\le\theta$ and $d-\theta\le Z_{n+1}-Z_n\le d+\theta$. Also $H_n\ge0$, so $Z_n\le nd$.
+\item[(B3)] \emph{Drift.} From $\cosh(u+\theta)\cosh(u-\theta)=\cosh^2u+\sinh^2\theta$,
+\[
+ \E_\Q[H_{n+1}-H_n\mid\cG_n,J_{n+1}=j]=\varphi(S_{n,j}),\qquad \varphi(u)=\tfrac12\log\Big(1+\frac{\sinh^2\theta}{\cosh^2(\theta u)}\Big)\in[0,d].
+\]
+So $H$ is a $\Q$-submartingale, and $a_{n+1}-a_n=d-\epsilon_n$ with $\epsilon_n=\E_\Q\sum_jp_j\varphi(S_{n,j})\in[0,d]$.
+\item[(B4)] \emph{The evidence curve has slope tending to $d$.} For each $j$, $N_{n,j}\to\infty$ almost surely and the largest atom of a simple random walk of length $N$ tends to zero, so $\Q(|S_{n,j}|\le c)\to0$ for each $c$; since $\varphi(u)\to0$ as $|u|\to\infty$ and $\varphi\le d$, dominated convergence gives $\epsilon_n\to0$. Let $n_*$ be the least $n$ with $\epsilon_{n'}\le d/2$ for all $n'\ge n$. Then
+\[
+ a_{n'}-a_n\ge\tfrac d2(n'-n)\quad(n'\ge n\ge n_*),\qquad a_n\le nd,\qquad a_n/n\to d.
+\]
+\item[(B5)] \emph{Mixture bound for valid tests.} If $\tau$ is a valid test at level $L$ then, by (B1), $\E_\Q[e^{-Z_\tau}]=M(\tau<\infty)\le e^{-L}$. Since $x^+\le e^x$,
+\[
+ \E_\Q(L-Z_\tau)^+\le\E_\Q e^{L-Z_\tau}\le1 .
+\]
+\item[(B6)] \emph{The direct rule is valid.} Replacing each outcome $X_i$ by $u_{J_i}X_i$, for a sign pattern $u$, leaves $Z$ unchanged and carries $P_s$ to $P_{us}$. So $P_s(T_L\le n)$ does not depend on $s$ and equals $M(T_L\le n)=\E_\Q[e^{-Z_{T_L}};T_L\le n]\le e^{-L}$. Finiteness of $\E_\Q T_L$ is in Lemma~\ref{lem:fresh}. The same symmetry shows that $\E_{P_s}e^{Z_t}$ does not depend on $s$, so it equals $\E_Me^{Z_t}=\E_\Q[e^{-Z_t}e^{Z_t}]=1$: at each fixed time $t$, $e^{Z_t}$ is an e-variable.
+\item[(B7)] \emph{Regret is nonnegative.} For an e-process, $\E_\Q[E_te^{-Z_t}]=\int\E_{P_s}[E_t]\mu(ds)\le1$, so $\E_\Q[\log E_t-Z_t]\le0$ by Jensen, and $\E_\Q(Z_t-\log E_t)^-\le\E_\Q[E_te^{-Z_t}]\le1$. The same computation applies to any fixed-time e-variable in place of $E_t$; with (B6) this says that $e^{Z_t}$ is the numeraire at time $t$ in the sense of \cite{LRR}, so $R_t$ is the regret of \cite[eq.~(3)]{Cor}. The minimax values also agree. In \cite{Cor} an e-process is adapted to the filtration $(\cF_n)$ of the observations alone and satisfies $\E_{P_s}[E_\tau]\le1$ for all stopping times $\tau$ of $(\cF_n)$ with values in $\{0,1,\dots\}\cup\{\infty\}$, where $E_\infty=\limsup_nE_n$. Such a process is an e-process in the sense of Definition~\ref{def:all}(ii): for a stopping time $\tau$ of $(\cG_n)$ and almost every value $u$ of the seed, $\tau(\cdot,u)$ is a stopping time of $(\cF_n)$, and integrating $\E_{P_s}[E_{\tau(\cdot,u)}\one\{\tau(\cdot,u)<\infty\}]\le1$ over $u$ gives the claim, because the seed is independent of the observations. Conversely, let $E$ be an e-process in our sense and fix $T$. Put $\bar E_n=\E[E_n\mid\cF_n]$, the average of $E_n$ over the seed, which is the same under every hypothesis and is finite almost surely because $\E_{P_s}E_n\le1$ and $\Q\ll M$ on $\cF_n$. For a stopping time $\tau$ of $(\cF_n)$, $\E_{P_s}[\bar E_\tau\one\{\tau<\infty\}]=\sum_n\E_{P_s}[E_n\one\{\tau=n\}]\le1$, and $\E_\Q\log\bar E_t\ge\E_\Q\log E_t$ by the conditional Jensen inequality. The process $\bar E_n\one\{n\le T\}$ is zero after $T$, so its upper limit is zero and it satisfies the definition of \cite{Cor}, with regret at most $R_t(E)$ at every $t\le T$. Hence the infimum defining $\Gamma_T$ is the same over either class.
+\item[(B8)] \emph{Concentration.} $Z_n$ is a function of $n$ independent observations and changes by at most $2\theta$ when one of them is changed. By the bounded-differences inequality \cite{McD}, $\Q(Z_n-a_n\ge x)$ and $\Q(Z_n-a_n\le-x)$ are at most $\exp(-x^2/(2n\theta^2))$.
+\end{enumerate}
+
+\subsection{Evidence after a stopping time}
+
+\begin{lemma}[Fresh block]\label{lem:fresh}
+For a finite stopping time $\tau$ and $k\ge0$ put $Y^\tau_k=kd-\theta\sum_j|S_{\tau+k,j}-S_{\tau,j}|$. Then
+\[
+ Z_{\tau+k}-Z_\tau\ \ge\ Y^\tau_k ,
+\]
+and $(Y^\tau_k)_{k\ge0}$ is independent of $\cG_\tau$ with the law of $Y_k=kd-\theta\sum_j|S_{k,j}|$. Let $k_0$ be the least $k\ge1$ with $\theta\sum_j\min\{p_j,\sqrt{p_j/k}\}\le d/2$, and
+\[
+ C_0=k_0+1+\frac1{1-\exp(-d^2/(32\theta^2))}.
+\]
+Then for $x\ge0$ the time $K(x)=\inf\{k\ge0:Y_k\ge x\}$ has $\E_\Q K(x)\le C_0+4x/d$. Consequently, for every finite stopping time $\tau$ and level $L$,
+\[
+ \E_\Q\big[(T_L-\tau)^+\mid\cG_\tau\big]\le C_0+\frac4d(L-Z_\tau)^+ .
+\]
+\end{lemma}
+\begin{proof}
+The inequality is the Lipschitz bound $\log\cosh(\theta(u+v))\le\log\cosh(\theta u)+\theta|v|$, summed over groups. Independence holds because the observations after $\tau$ are independent of $\cG_\tau$ with the same law.
+
+Since $\E|S_{k,j}|\le\min\{\E N_{k,j},(\E S_{k,j}^2)^{1/2}\}=\min\{kp_j,\sqrt{kp_j}\}$, we have $\E_\Q Y_k\ge kd-k\theta\sum_j\min\{p_j,\sqrt{p_j/k}\}$. The sum decreases to zero as $k\to\infty$ by dominated convergence, so $k_0$ exists and $\E_\Q Y_k\ge kd/2$ for $k\ge k_0$. Changing one observation changes $\sum_j|S_{k,j}|$ by at most 2, so by bounded differences $\Q(Y_k<kd/4)\le\exp(-(kd/4)^2/(2k\theta^2))=\exp(-kd^2/(32\theta^2))$ for $k\ge k_0$. Now $\E K(x)=\sum_{k\ge0}\Q(K(x)>k)\le\sum_{k\ge0}\Q(Y_k<x)$. There are at most $k_0+4x/d+1$ values of $k$ below $\max\{k_0,4x/d\}$, and for the others $x\le kd/4$, so the remaining terms sum to at most $1/(1-e^{-d^2/(32\theta^2)})$.
+
+For the last statement, on $\{T_L>\tau\}$ the first inequality shows $T_L-\tau\le\inf\{k:Y^\tau_k\ge L-Z_\tau\}$, and $L-Z_\tau$ is $\cG_\tau$-measurable.
+\end{proof}
+
+\begin{corollary}\label{cor:C1}
+Let $C_1=C_0+4/d$.
+\begin{enumerate}
+\item[(i)] $\E_\Q T_L\le C_0+4L/d<\infty$, and $\E_\Q T_{L+c}-\E_\Q T_L\le C_0+4c/d$ for $c\ge0$.
+\item[(ii)] If $\tau$ is a valid test at level $L$ then $\E_\Q(T_L-\tau)^+\le C_1$. Hence $\E_\Q T_L-C_1\le V(L)\le\E_\Q T_L$, and if $\E_\Q\tau<\infty$,
+\[
+ \E_\Q|\tau-T_L|\le\big(\E_\Q\tau-V(L)\big)+2C_1 .
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) Take $\tau=0$ in Lemma~\ref{lem:fresh}; then take $\tau=T_L$ and level $L+c$, noting $Z_{T_L}\ge L$. (ii) Take expectations in Lemma~\ref{lem:fresh} and use (B5). The bounds on $V$ follow from (B6) and the definition of $V$. Finally $|\tau-T_L|=(\tau-T_L)+2(T_L-\tau)^+$ and $\E T_L\ge V(L)$.
+\end{proof}
+
+\begin{remark}[Matching upper bounds in the coin model]\label{rem:upper}
+(i) $E_n=\sum_{i\ge1}e^i\one\{n\ge T_i\}/(i(i+1))$ is an e-process, since $\E_{P_s}[E_\tau;\tau<\infty]\le\sum_ie^iP_s(T_i<\infty)/(i(i+1))\le1$ by (B6). Given $L$, let $i$ be the least integer with $i-\log(i(i+1))\ge L$. Then $E_{T_i}\ge e^L$, so $\tau^E_L\le T_i$ and, by Corollary~\ref{cor:C1}, $\Ov_E(L)\le\E_\Q T_i-\E_\Q T_L+C_1\le C_0+C_1+4(i-L)/d$. By minimality $i-L<1+\log(i(i+1))$, which is $O(\log(2+L))$.
+
+(ii) For a horizon $T$, $E_n=(T+1)^{-1}\sum_{t=0}^Te^{Z_t}\one\{n\ge t\}$ is an e-process, because each $e^{Z_t}$ is an e-variable by (B6), and $E_t\ge e^{Z_t}/(T+1)$ for $t\le T$. So $\Gamma_T\le\log(T+1)$. This is the argument of \cite[Prop.~1(ii)]{Cor}.
+\end{remark}
+
+\begin{lemma}[Overshoot becomes overhead]\label{lem:overshoot}
+Let $\tau$ be a valid test at level $L$ with $\E_\Q\tau<\infty$. Then
+\[
+ d\big(\E_\Q\tau-V(L)\big)\ \ge\ d\big(\E_\Q\tau-\E_\Q T_L\big)\ \ge\ \E_\Q(Z_\tau-L)-(d+\theta)-\theta C_1 .
+\]
+\end{lemma}
+\begin{proof}
+The first inequality is $V(L)\le\E T_L$. For the second, $d\,n=Z_n+H_n$ for every $n$, so
+\[
+ d(\tau-T_L)=(Z_\tau-Z_{T_L})+(H_\tau-H_{T_L}).
+\]
+By (B2), $Z_{T_L}\le L+d+\theta$. Write $H_\tau-H_{T_L}=(H_{\tau\vee T_L}-H_{T_L})-(H_{\tau\vee T_L}-H_\tau)$. The first bracket has nonnegative expectation: $H$ is a submartingale with increments bounded by $\theta$, and $T_L\le\tau\vee T_L$ are stopping times with finite mean. The second bracket is at most $\theta(T_L-\tau)^+$ by (B2), with expectation at most $\theta C_1$ by Corollary~\ref{cor:C1}(ii).
+\end{proof}
+
+\begin{lemma}[The direct rule is concentrated]\label{lem:Tconc}
+Let $n\ge3n_*$, let $1\le w\le n$ be an integer, and $L=a_n$. Then
+\[
+ \Q(|T_L-n|>w)\le(n+1)\exp\Big(-\frac{w^2d^2}{16n\theta^2}\Big).
+\]
+\end{lemma}
+\begin{proof}
+If $T_L>n+w$ then $Z_{n+w}<a_n\le a_{n+w}-wd/2$ by (B4); by (B8) this has probability at most $\exp(-w^2d^2/(8(n+w)\theta^2))\le\exp(-w^2d^2/(16n\theta^2))$. If $T_L<n-w$ then $Z_u\ge a_n$ for some $u<n-w$. For $u<n_*$ this is impossible, because $Z_u\le ud<n_*d\le(n-n_*)d/2\le a_n$. For $n_*\le u<n-w$, $a_n-a_u\ge(n-u)d/2>wd/2$, so by (B8) the probability is at most $\exp(-w^2d^2/(8u\theta^2))\le\exp(-w^2d^2/(16n\theta^2))$. Sum over fewer than $n$ values of $u$.
+\end{proof}
+
+\subsection{How stories change}
+
+For a time $t$, an integer $k$ and thresholds $y=(y_j)_{j\le k}$, $y_j\ge0$, the \emph{story} at time $t$ is the cylinder set
+\[
+ C_t(y)=\{s:\ s_j=\sgn S_{t,j}\ \text{for every }j\le k\text{ with }|S_{t,j}|\ge y_j,\ S_{t,j}\ne0\}.
+\]
+Two stories $C_{t'}(y')$ and $C_t(y)$ are disjoint as soon as some group $j\le k$ \emph{flips}:
+\[
+ F_j=\{S_{t',j}\ge y'_j,\ S_{t,j}\le-y_j\}\cup\{S_{t',j}\le-y'_j,\ S_{t,j}\ge y_j\},
+\]
+provided the thresholds are positive.
+
+\begin{lemma}[Stability inside a window]\label{lem:move}
+For $t\ge0$, an integer $W\ge1$, a group $j$ and $x>0$,
+\[
+ \Q\Big(\max_{0\le u\le W}|S_{t+u,j}-S_{t,j}|\ge x\Big)\le2\exp\Big(-\min\Big\{\frac{x^2}{4p_jW},\frac x2\Big\}\Big).
+\]
+\end{lemma}
+\begin{proof}
+$D_u=S_{t+u,j}-S_{t,j}$ is a martingale whose steps are $\pm1$ with probability $p_j/2$ each and $0$ otherwise. For $0<\lambda\le1$, $\E e^{\lambda(D_{u+1}-D_u)}=1+p_j(\cosh\lambda-1)\le e^{p_j\lambda^2}$ by Lemma~\ref{lem:mgf}. Doob's maximal inequality for the submartingale $e^{\lambda D_u}$ gives $\Q(\max_{u\le W}D_u\ge x)\le\exp(-\lambda x+p_jW\lambda^2)$. If $x\le2p_jW$ take $\lambda=x/(2p_jW)$; otherwise take $\lambda=1$ and use $p_jW<x/2$. The same holds for $-D$.
+\end{proof}
+
+\begin{lemma}[Flips between nearby times]\label{lem:flip}
+Let $t'<t$ be times with $g=t-t'\le t'/4$, let $j$ be a group with $p_jg\ge512$, and let $y',y>0$ be thresholds with $\max\{y',y\}\le\sqrt{p_jg}/12$. Let $\Lambda_j$ be the event, determined by the labels, that
+\[
+ \tfrac12p_jt'\le N_{t',j}\le2p_jt'\quad\text{and}\quad\tfrac12p_jg\le N_{t,j}-N_{t',j}\le2p_jg .
+\]
+Then on $\Lambda_j$,
+\[
+ \Q\big(F_j\mid J_1,J_2,\dots\big)\ \ge\ c_2\sqrt{g/t'},\qquad c_2=\frac3{8192}.
+\]
+Conditionally on the labels, the events $F_j$ for different groups are independent. Moreover $\Q(\Lambda_j^c)\le4e^{-p_jg/8}$.
+\end{lemma}
+\begin{proof}
+Conditionally on the labels, the outcomes are independent fair signs, so the families $(S_{u,j})_u$ for different $j$ are independent, $A=S_{t',j}$ is a simple random walk of length $N'=N_{t',j}$, and $D=S_{t,j}-S_{t',j}$ is an independent one of length $N''=N_{t,j}-N_{t',j}$. On $\Lambda_j$: $N''\ge256$; $N''\le2p_jg\le p_jt'/2\le N'$, using $g\le t'/4$; and $\max\{y',y\}\le\sqrt{2N''}/12\le\sqrt{N''}/8$. Put $z=\sqrt{N''}/4\ge4$. The interval $[y',y'+z]$ contains at least $z/2-1\ge z/4$ integers $x$ with the parity of $N'$, and each satisfies $0<x\le3\sqrt{N''}/8\le\sqrt{N'}$, so $\Q(A=x\mid\text{labels})\ge1/(8\sqrt{N'})$ by Lemma~\ref{lem:local}. Given $A=x$, the event $S_{t,j}\le-y$ holds if $D\le-(x+y)$, and $x+y\le2\max\{y',y\}+z\le\sqrt{N''}/2$; by Lemma~\ref{lem:pz}, $\Q(D\le-\sqrt{N''}/2\mid\text{labels})\ge3/32$. Hence
+\[
+ \Q(F_j\mid\text{labels})\ge\frac z4\cdot\frac1{8\sqrt{N'}}\cdot\frac3{32}=\frac3{4096}\sqrt{\frac{N''}{N'}}\ge\frac3{4096}\sqrt{\frac{p_jg/2}{2p_jt'}}=\frac3{8192}\sqrt{\frac g{t'}}.
+\]
+For the last claim, $N_{t',j}$ and $N_{t,j}-N_{t',j}$ are binomial with means $p_jt'\ge p_jg$ and $p_jg$. A binomial variable with mean $\lambda$ is below $\lambda/2$ with probability at most $e^{-\lambda/8}$ and above $2\lambda$ with probability at most $e^{-\lambda/3}$; these are the standard multiplicative Chernoff bounds (see \cite{BLM}).
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:unbounded} and~\ref{thm:log}}\label{sec:proofB}
+
+Both theorems follow from one statement with explicit conditions.
+
+\begin{proposition}[Many levels in a short range]\label{prop:master}
+Assume infinitely many groups. Let $T_0,g_0,k\ge1$ and $r\ge3$ be integers, $0<\eta\le\tfrac12$ and $\Delta\ge0$. Define
+\begin{gather*}
+ \ell=\log\frac{16k}\eta,\qquad m=\Big\lceil\frac{\log(4k)}{2\theta}\Big\rceil,\qquad
+ w=\Big\lceil\frac{4\theta}d\sqrt{2T_0\log\frac{24T_0}\eta}\Big\rceil,\qquad
+ a=\Big\lceil\frac{8(\Delta+2C_1)}\eta\Big\rceil,\\
+ W=2(w+a),\qquad x_j=\max\{2\sqrt{\ell p_jW},\,2\ell\},\qquad y_j=m+x_j,\qquad p_*=\min_{j\le k}p_j,
+\end{gather*}
+and, for $i=1,\dots,r$, the times $n_i=T_0+ig_0$, $t_i=n_i-w-a$ and the levels $L_i=a_{n_i}$. Suppose
+\begin{enumerate}
+\item[(M1)] $T_0\ge3n_*$, $\ rg_0\le T_0/4$ and $g_0\ge w+a$;
+\item[(M2)] $k\ge(2/c_2)\sqrt{T_0/g_0}\,\log(4r/\eta)$;
+\item[(M3)] $g_0\ge2304\,\ell\,W$;
+\item[(M4)] $p_*g_0\ge\max\{576(m+2\ell)^2,\ 8\log(32rk/\eta)\}$.
+\end{enumerate}
+Then every e-process $E$ with $\Ov_E(L_i)\le\Delta$ for all $i\le r$ satisfies
+\[
+ d\max_{i\le r}\Ov_E(L_i)\ \ge\ (1-\eta)\log\frac{3(1-\eta)r}4-\big(1+d+\theta+\theta C_1\big).
+\]
+\end{proposition}
+\begin{proof}
+Let $\tau_i=\tau^E_{L_i}$. These are valid tests at levels $L_i$ with finite mean, and $\tau_1\le\dots\le\tau_r$. Note $T_0\le t_i\le n_i\le5T_0/4$ by (M1). Define the random sets
+\[
+ A_i=C_{t_i}(y)\ \text{ on }\{t_i\le\tau_i<\infty\},\qquad A_i=\varnothing\ \text{ otherwise}.
+\]
+$A_i$ is decided at $\tau_i$, because on $\{\tau_i=n\}$ with $n\ge t_i$ it is determined by the data up to $t_i\le n$. Let $B_i=A_i\setminus\bigcup_{i'<i}A_{i'}$ and consider three events:
+\begin{align*}
+ \mathrm{Loc}_i&=\{t_i\le\tau_i\le t_i+W\},\\
+ \mathrm{Mov}_i&=\Big\{\max_{0\le u\le W}|S_{t_i+u,j}-S_{t_i,j}|<x_j\ \text{for all }j\le k\Big\},\\
+ \mathrm{Flip}_i&=\{\text{for every }i'<i\text{, some }j\le k\text{ flips between }t_{i'}\text{ and }t_i\}\quad\text{(thresholds }y_j\text{)}.
+\end{align*}
+
+\emph{Posterior mass on $G_i=\mathrm{Loc}_i\cap\mathrm{Mov}_i\cap\mathrm{Flip}_i$.} On $\mathrm{Flip}_i$ the story $C_{t_i}(y)$ is disjoint from every earlier story $C_{t_{i'}}(y)\supseteq A_{i'}$, so on $G_i$ we have $B_i=A_i=C_{t_i}(y)$. By (B1),
+\[
+ \pi_{\tau_i}(C_{t_i}(y))=\prod_{j\le k:\,|S_{t_i,j}|\ge y_j}\frac{1+\tanh\big(\theta\,\sgn(S_{t_i,j})\,S_{\tau_i,j}\big)}2 .
+\]
+On $\mathrm{Loc}_i\cap\mathrm{Mov}_i$ each total in the product satisfies $\sgn(S_{t_i,j})S_{\tau_i,j}>y_j-x_j=m$. Since $(1+\tanh(\theta m))/2\ge1-e^{-2\theta m}\ge1-1/(4k)$, the product is at least $1-k/(4k)=\tfrac34$.
+
+\emph{Probability of $\mathrm{Loc}_i$.} Lemma~\ref{lem:Tconc} with $n=n_i\le2T_0$ and the chosen $w\le g_0\le n_i$ gives $\Q(|T_{L_i}-n_i|>w)\le(2T_0+1)\exp(-w^2d^2/(32T_0\theta^2))\le(2T_0+1)\eta/(24T_0)\le\eta/8$. By Corollary~\ref{cor:C1}(ii) and Markov's inequality, $\Q(|\tau_i-T_{L_i}|>a)\le(\Delta+2C_1)/a\le\eta/8$. Off these two events, $|\tau_i-n_i|\le w+a$, which is $\mathrm{Loc}_i$.
+
+\emph{Probability of $\mathrm{Mov}_i$.} By Lemma~\ref{lem:move} and the choice of $x_j$, each group fails with probability at most $2e^{-\ell}$; in total at most $2ke^{-\ell}=\eta/8$.
+
+\emph{Probability of $\mathrm{Flip}_i$.} Fix $i'<i$ and apply Lemma~\ref{lem:flip} with $t'=t_{i'}$, $t=t_i$, $g=(i-i')g_0$. Its hypotheses hold for every $j\le k$: $g\le rg_0\le T_0/4\le t'/4$; by (M4), $p_jg\ge p_*g_0\ge576(m+2\ell)^2\ge512$; and $y_j\le(m+2\ell)+2\sqrt{\ell p_jW}\le\sqrt{p_*g_0}/24+\sqrt{p_jg_0}/24\le\sqrt{p_jg}/12$ by (M4) and (M3). On $\bigcap_{j\le k}\Lambda_j$, conditional independence gives
+\[
+ \Q(\text{no group }j\le k\text{ flips}\mid\text{labels})\le\exp\big(-kc_2\sqrt{g/t'}\big)\le\exp\Big(-\frac{kc_2}2\sqrt{\frac{g_0}{T_0}}\Big)\le\frac\eta{4r},
+\]
+using $t'\le5T_0/4$ and (M2). The label events fail with total probability at most $4rke^{-p_*g_0/8}\le\eta/8$ over all $j\le k$ and $i'<i$, by (M4). So $\Q(\mathrm{Flip}_i^c)\le\eta/8+\eta/4$.
+
+Altogether $\Q(G_i^c)\le3\eta/4\le\eta$, and $G_i\subseteq\{\tau_i<\infty\}$.
+
+\emph{Conclusion.} Apply Corollary~\ref{cor:criterion} with $\rho_i=\tau_i$. Here $m_n=e^{-Z_n}$ and $E_{\tau_i}\ge e^{L_i}$, so $U_i\ge e^{-X_i}$ with $X_i=Z_{\tau_i}-L_i$, that is, $X_i\ge-\log U_i$. Hence for some $i$,
+\[
+ \E_\Q X_i\ \ge\ \E_\Q[-\log U_i;G_i]-\E_\Q X_i^-\ \ge\ (1-\eta)\log\frac{3(1-\eta)r}4-1,
+\]
+where $\E_\Q X_i^-\le1$ is (B5). Lemma~\ref{lem:overshoot} converts this into the stated bound on $d\,\Ov_E(L_i)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unbounded}]
+Negative $\Delta$ is immediate by nonnegativity. Fix $\Delta\ge0$, take $\eta=\tfrac12$, and choose $r\ge3$ with $\tfrac12\log(3r/8)>d\Delta+1+d+\theta+\theta C_1$. Put $k=\lceil(2/c_2)\sqrt{8r}\log(8r)\rceil$. For an integer $T_0\ge8r$ let $g_0=\lfloor T_0/(4r)\rfloor\ge T_0/(8r)$, so that (M2) and $rg_0\le T_0/4$ hold. With $r,k,\eta,\Delta$ fixed, the quantities $\ell,m,a,p_*$ do not depend on $T_0$, while $w$ and $W$ are of order $\sqrt{T_0\log T_0}$ and $g_0$ is of order $T_0$. So (M1), (M3) and (M4) hold for all $T_0\ge T_\Delta$, for some $T_\Delta$ depending only on the model and $\Delta$.
+
+Given $L$, let $T_0=\min\{n:a_n\ge L\}$. Then $T_0\ge L/d$, so $T_0\ge T_\Delta$ once $L\ge dT_\Delta$. The levels $L_i=a_{n_i}$ satisfy $L_i\ge a_{T_0}\ge L$. Also $a_{T_0}<L+d$ and $L>a_{T_0-1}\ge(T_0-1-n_*)d/2$ by (B3) and (B4), so $L_i\le a_{T_0}+dT_0/4<\tfrac32L+d(2+n_*)\le2L$ once $L\ge2d(2+n_*)$. If some e-process had $\Ov_E(L')\le\Delta$ for all $L'\in[L,2L]$, Proposition~\ref{prop:master} would give $d\Delta\ge\tfrac12\log(3r/8)-(1+d+\theta+\theta C_1)>d\Delta$, a contradiction. So $L_\Delta=\max\{dT_\Delta,\,2d(2+n_*)\}$ works.
+\medskip
+\noindent\emph{Pointwise divergence for a fixed process.}
+Suppose instead that a fixed $E$ has $\Ov_E(L)\le\Delta$ on an unbounded set of levels. Choose $r$ as in the first paragraph of this proof. For each integer $h\ge2$ select $r$ levels from this set with $L_1\ge h$ and $L_{i+1}\ge h L_i$. In what follows the levels and times depend on $h$. Put $n_i=\lceil L_i/d\rceil$ and $\tau_i=\tau^E_{L_i}$. The times are ordered and finite $\Q$-almost surely.
+
+First, $\tau_i/n_i\to1$ in probability as $h\to\infty$. Indeed $T_{L_i}\ge L_i/d$ because $Z_n\le nd$. At $n=\lceil(1+\delta)n_i\rceil$, for any fixed $\delta>0$, (B4) gives $a_n/n\to d$ and (B8) gives $\Q(Z_n<L_i)\to0$. This bounds $\Q(T_{L_i}>n)$ from above. Corollary~\ref{cor:C1}(ii) gives $\E_\Q|\tau_i-T_{L_i}|\le\Delta+2C_1$, proving the assertion.
+
+Fix $k$ positive-frequency groups. Under $\Q$ the array
+\[
+ \left(\frac{S_{\tau_i,j}}{\sqrt{n_i p_j}}:1\le i\le r,\ 1\le j\le k\right)
+\]
+converges in distribution to $rk$ independent standard normal variables. To see this first replace $\tau_i$ by $n_i$. With $n_0=0$, the increments over $(n_{i-1},n_i]$ are independent across $i$. The centered one-step group vector has diagonal covariance with entries $p_j$ because just one group is sampled. The multivariate central limit theorem applies to each block. Since $n_{i-1}/n_i\to0$, the block lengths are asymptotic to $n_i$ and the omitted earlier totals divided by $\sqrt{n_i p_j}$ tend to zero in mean square.
+
+Replacing $n_i$ by $\tau_i$ changes each normalized entry by a quantity tending to zero in probability. For $0<\delta<1$, bound the probability of an absolute change greater than $\varepsilon$ by
+\[
+ \Q(|\tau_i-n_i|>\delta n_i)+
+ \frac{2\lceil\delta n_i\rceil}{\varepsilon^2 n_i}.
+\]
+The second term follows from Kolmogorov's maximal inequality for centered independent increments, applied forward and backward from $n_i$. Take $h\to\infty$ and then $\delta\downarrow0$. This argument requires no independence between the crossing times and the observations.
+
+Choose $k$ so that $\binom r2 2^{-k}<1/4$, and fix $m>0$ with $ke^{-2\theta m}\le1/4$. At $\tau_i$ take $A_i$ to be the cylinder of patterns agreeing with the signs of the first $k$ totals if they all have magnitude at least $m$, and the empty set otherwise (also if $\tau_i=\infty$). These sets use only information available at $\tau_i$. The limiting normals have no atom at zero, so the probability of any unresolved total tends to zero. The sign vectors converge in law to independent uniform vectors on $\{-1,1\}^k$, for which the probability of any collision is at most $\binom r2 2^{-k}$. Hence for large $h$, with probability at least $1/2$, all cylinders are nonempty and pairwise disjoint. On this event each $B_i=A_i$ has posterior mass at least $1-ke^{-2\theta m}\ge3/4$ by (B1).
+
+Use this event for every $G_i$ in Corollary~\ref{cor:criterion}. Only the sets $A_i$ must be chosen at the stopping times. As in the conclusion of Proposition~\ref{prop:master}, (B5) and Lemma~\ref{lem:overshoot} now give for some $i$
+\[
+ d\,\Ov_E(L_i)\ge\tfrac12\log(3r/8)-1-d-\theta-\theta C_1>d\Delta .
+\]
+This contradiction proves the pointwise claim. The choice of levels depended on $E$, and a common pointwise threshold is impossible by the single-level process in Section~1.
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:log}]
+Write $\gamma=\gamma_\beta$ and let $0<\varepsilon<\gamma$. Put $\eta=\varepsilon/3$ and $\kappa=1-\gamma+\varepsilon/3$, so that $\kappa>\tfrac12$, $\kappa>\beta/(2+\beta)$ and $(1-\eta)(1-\kappa)\ge\gamma-\varepsilon/2$. For an integer $T_0$ set
+\[
+ g_0=\lceil T_0^\kappa\rceil,\qquad r=\lfloor T_0^{1-\kappa}/8\rfloor,\qquad k=\Big\lceil\frac2{c_2}T_0^{(1-\kappa)/2}\log\frac{T_0}\eta\Big\rceil,\qquad\Delta=\frac{\log T_0}d .
+\]
+Then (M2) holds since $T_0/g_0\le T_0^{1-\kappa}$ and $4r\le T_0$. As $T_0\to\infty$: $\ell$, $m$ and $a$ are $O(\log T_0)$; $w$ and $W$ are $O(\sqrt{T_0\log T_0})$; and $rg_0\le T_0/4$ for large $T_0$. Because $\kappa>\tfrac12$, $g_0\ge T_0^\kappa$ eventually exceeds $w+a$ and $2304\,\ell W$, giving (M1) and (M3). For (M4), $p_*\ge c_pk^{-\beta}$, so $p_*g_0\ge c\,T_0^{\kappa-\beta(1-\kappa)/2}(\log T_0)^{-\beta}$ with $c>0$, and the exponent is positive because $\kappa>\beta/(2+\beta)$; the right side of (M4) is $O(\log^2T_0)$. So (M1)--(M4) hold for all $T_0\ge T_\varepsilon$.
+
+Let $L$ be large and $T_0=\min\{n:a_n\ge L\}$; as in the previous proof all $L_i\in[L,2L]$ and $T_0\ge L/d$. Let $E$ be an e-process. Either $\max_i\Ov_E(L_i)>\Delta=(\log T_0)/d$, or Proposition~\ref{prop:master} applies and gives
+\[
+ d\max_i\Ov_E(L_i)\ge(1-\eta)\log\frac{3r}8-C\ge(1-\eta)(1-\kappa)\log T_0-C'\ge\big(\gamma-\tfrac\varepsilon2\big)\log T_0-C',
+\]
+with $C,C'$ depending only on the model and $\varepsilon$. In both cases $d\max_i\Ov_E(L_i)\ge(\gamma-\varepsilon/2)\log T_0-C'$, and $\log T_0\ge\log L-\log d$. For $L$ large the right side exceeds $(\gamma-\varepsilon)\log L$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:regret}}\label{sec:proofA}
+
+\begin{proposition}\label{prop:masterA}
+Assume infinitely many groups. Let $T_0,g_0,k\ge1$ and $r\ge3$ be integers and $0<\eta\le\tfrac12$, with $m$ and $p_*$ as in Proposition~\ref{prop:master} and $t_i=T_0+ig_0$. Suppose $rg_0\le T_0/4$, condition (M2), and $p_*g_0\ge\max\{144m^2,\,512,\,8\log(32rk/\eta)\}$. Then for every e-process $E$,
+\[
+ \max_{i\le r}R_{t_i}(E)\ \ge\ (1-\eta)\log\frac{3(1-\eta)r}4-1 .
+\]
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:novelty} with the deterministic times $\rho_i=t_i$ and $A_i=C_{t_i}(y)$ with all $y_j=m$. By (B1), $\pi_{t_i}(A_i)\ge1-ke^{-2\theta m}\ge\tfrac34$ always. Let $G_i$ be the event that for every $i'<i$ some group $j\le k$ flips between $t_{i'}$ and $t_i$ at thresholds $m$; on $G_i$, $B_i=A_i$. Lemma~\ref{lem:flip} applies as in the proof of Proposition~\ref{prop:master}, now with $m\le\sqrt{p_*g_0}/12$, and gives $\Q(G_i^c)\le3\eta/8$. Here $U_i=E_{t_i}e^{-Z_{t_i}}$, so $-\log U_i=Z_{t_i}-\log E_{t_i}$. Corollary~\ref{cor:criterion} and (B7) give, for some $i$, $R_{t_i}(E)\ge\E_\Q[-\log U_i;G_i]-1\ge(1-\eta)\log(3(1-\eta)r/4)-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:regret}]
+$\Gamma_T$ is nondecreasing in $T$. (a) Fix $r$, $\eta=\tfrac12$, $k=\lceil(2/c_2)\sqrt{8r}\log(8r)\rceil$ and $g_0=\lfloor T_0/(4r)\rfloor$. For $T_0$ large the conditions of Proposition~\ref{prop:masterA} hold, so $\Gamma_T\ge\tfrac12\log(3r/8)-1$ for all $T\ge5T_0/4$. Let $r\to\infty$.
+
+(b) Fix $\kappa\in(\beta/(2+\beta),1)$ and $\eta\in(0,\tfrac12]$, and take $g_0,r,k$ as in the proof of Theorem~\ref{thm:log}. The conditions hold for large $T_0$ by the same estimates ((M3) is no longer needed, so $\kappa>\tfrac12$ is not required). Hence $\Gamma_{2T_0}\ge(1-\eta)(1-\kappa)\log T_0-C$. Applying this with $T_0=\lfloor T/2\rfloor$ and letting $\eta\to0$, $\kappa\to\beta/(2+\beta)$ gives the claim.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:finite}}\label{sec:finite}
+
+With $K$ groups, (B1) gives $e^{-Z_n}=2^{-K}\sum_{s'}dP_{s'}/d\Q\ge2^{-K}dP_s/d\Q$ on $\cG_n$, for each $s$. So $E_n=e^{Z_n}/2^K\le d\Q/dP_s$ on $\cG_n$, and for a stopping time $\tau$, $\E_{P_s}[E_\tau;\tau<\infty]\le\sum_n\E_{P_s}[(d\Q/dP_s)|_{\cG_n};\tau=n]=\Q(\tau<\infty)\le1$. Thus $E$ is an e-process, and $R_t(E)=K\log2$. Its crossing time is $\tau^E_L=T_{L+K\log2}$. By Corollary~\ref{cor:C1}, $\E_\Q T_{L+K\log2}\le\E_\Q T_L+C_0+4K\log2/d$ and $\E_\Q T_L\le V(L)+C_0+4/d$. \qed
+
+\medskip
+The bound grows linearly in $K$. This is how the finite case connects with the infinite one: the simple process pays for all $2^K$ sign patterns at once, which becomes unaffordable as $K$ grows, while the calibrated process of Paper~9 pays a logarithm whatever the number of groups. Table~\ref{tab:illus} shows the pattern in a small simulation.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Groups $K$ & Mean of $T_L$ & Extra observations, $e^{Z}/2^K$ & Extra observations, calibrated process\\
+\midrule
+1 & 111.3 & 4.3 (0.1) & 50.9 (0.5)\\
+2 & 121.9 & 7.3 (0.2) & 53.0 (0.5)\\
+4 & 133.7 & 15.7 (0.3) & 58.2 (0.5)\\
+8 & 153.6 & 33.5 (0.4) & 63.5 (0.6)\\
+16 & 182.1 & 72.6 (0.7) & 72.1 (0.7)\\
+32 & 221.1 & 159.5 (1.0) & 84.8 (0.8)\\
+\bottomrule
+\end{tabular}
+\caption{Illustration only, not used in any proof. Equally likely groups, $\theta=\log2$, level $L=20$, 2000 simulated paths per row under the alternative (fixed seed; standard errors in brackets). ``Extra'' is the mean number of observations beyond the level-specific rule $T_L$, on the same paths. The calibrated process is $\max_{m\le n}e^{Z_m}/(m(m+1))$ from Theorem~1 of Paper~9. Source: \texttt{code/outputs/illustrate.txt}.}\label{tab:illus}
+\end{table}
+
+\section{What was recomputed by machine}\label{sec:checks}
+
+The theorems are proved above; the computations are checks of the ingredients, in exact rational arithmetic, plus the illustration in Table~\ref{tab:illus}. One command, \texttt{sh run\_all.sh} in the folder \texttt{code}, reruns everything.
+
+\begin{itemize}
+\item \texttt{check\_novelty.py} builds small models (labeled coins with one, two and three groups at $\theta=\log2$, where all quantities are rational, and an unsymmetric three-letter model with four rivals and a non-uniform prior). For several processes it first certifies the e-process property by computing, for every rival, the exact supremum over stopping times up to the horizon, and then evaluates the left side of Lemma~\ref{lem:novelty} exactly for threshold-crossing times and for all fixed times, with several choices of the sets $A_i$. Every value is at most one. The value $1$ is attained exactly in fifteen of the cases, for example by the smallest-likelihood-ratio process when a threshold is already met at time zero and the first set contains every rival; in the one-group model, where the thresholds exclude this, the largest value is $0.954$. The script checks the mixture and posterior identities in (B1) on every prefix through the same horizons as the coin experiments (9 for one group, 7 for both two-group models and 5 for three groups) and reproduces the worked value $367/340$ from Paper~10.
+\item \texttt{check\_lemmas.py} confirms on finite ranges the constants of Lemmas~\ref{lem:local}--\ref{lem:mgf}, the identity in (B3), the bounds in (B2), the fresh-block inequality of Lemma~\ref{lem:fresh} on every path of small models, and the sandwich used in Section~\ref{sec:finite}.
+\item \texttt{selftest\_fail.py} feeds two false statements to the same machinery, under Python's optimised mode, and confirms that both are rejected; for example $e^{Z_n}$ without the factor $2^{-K}$ is correctly found not to be an e-process.
+\end{itemize}
+The checks do not, and cannot, verify the asymptotic statements; those rest on the proofs.
+
+\section{Limits and open questions}\label{sec:open}
+
+\begin{itemize}
+\item \emph{Pointwise divergence and rates.} Theorems~\ref{thm:unbounded} and~\ref{thm:log} bound $\sup_{L\le L'\le2L}\Ov_E(L')$. A rate at every single level is impossible: for any sparse sequence of levels $L_1<L_2<\cdots$ and positive weights $w_i$ summing to one with $L_i-\log(1/w_i)>0$ tending to infinity, $\sum_iw_ie^{L_i}\one\{n\ge T_{L_i}\}$ is an e-process whose crossing of $e^{L_i-\log(1/w_i)}$ occurs no later than $T_{L_i}$, so by Corollary~\ref{cor:C1} its overhead at the levels $L_i-\log(1/w_i)$ is at most $2C_1+4\log(1/w_i)/d$, which can grow arbitrarily slowly in $L_i$. This is consistent with pointwise divergence for every fixed process in Theorem~\ref{thm:unbounded}. Given any proposed divergent rate, take $w_i=2^{-i}$ and choose $L_i$ large enough that the rate at $L_i-i\log2$ exceeds $i^2$. The overhead there is only $O(i)$.
+\item \emph{Constants.} The lower bound has constant $\gamma_\beta/d$ with $\gamma_\beta\le\tfrac12$; Paper~9's calibrated process loses at least $(2/d)\log L-C$ even against a single rival (its Proposition~8) and at most $C\log(2+L)$. The exact constant is open. The value $\tfrac12$ in $\gamma_\beta$ comes from the width of the window in which a crossing time can be located; Theorem~\ref{thm:regret}(b), which needs no window, has the constant $2/(2+\beta)$, which is larger than $\gamma_\beta$ when $\beta<2$ and equal to it when $\beta\ge2$.
+\item \emph{Fast-decaying frequencies.} For frequencies that decay faster than every power, for example geometrically, Theorem~\ref{thm:unbounded} gives pointwise divergence but no rate; the method yields far fewer incompatible stories. The true order is open.
+\item \emph{Which nulls allow bounded overhead?} Finitely many groups do. A characterisation, even within compact nulls with bounded likelihood ratios, is open, as is the corresponding question for $\Gamma_T$ raised in \cite{Cor}.
+\item \emph{Size of the thresholds.} $L_\Delta$ and $L_\varepsilon$ are finite but very large and were not optimised. The results describe the limiting behaviour, not practical sample sizes; Table~\ref{tab:illus} suggests that for moderate numbers of groups the practical difference between good e-processes and level-specific rules is tens of observations.
+\item \emph{Other models.} The Gaussian sign model of the collection has unbounded increments; we expect the same conclusion but have not proved it.
+\end{itemize}
+
+\appendix
+\section{Three facts about the simple random walk}
+
+Let $S_n$ be a sum of $n$ independent fair signs.
+
+\begin{lemma}[Local lower bound]\label{lem:local}
+For $n\ge16$ and every integer $x$ with $|x|\le\sqrt n$ and $x\equiv n\pmod 2$, $\ \Pr(S_n=x)\ge1/(8\sqrt n)$.
+\end{lemma}
+\begin{proof}
+First let $n=2q$ and $x=2i$ with $0\le i\le\sqrt{q/2}$. Induction on $q$ gives $\binom{2q}q4^{-q}\ge1/(2\sqrt q)$, since $(2q+1)^2(q+1)\ge(2q+2)^2q$. Next,
+\[
+ \binom{2q}{q+i}\Big/\binom{2q}q=\prod_{l=1}^i\Big(1-\frac{2l-1}{q+l}\Big).
+\]
+Put $v_l=(2l-1)/(q+l)$. Then $\sum_{l\le i}v_l\le i^2/q\le\tfrac12$ and $v_l\le2i/q\le\sqrt{2/q}\le\tfrac12$ for $q\ge8$. Using $\log(1-v)\ge-v-v^2$ on $[0,\tfrac12]$, the logarithm of the product is at least $-\tfrac12-\tfrac12\cdot\tfrac12=-\tfrac34$. So $\Pr(S_{2q}=2i)\ge e^{-3/4}/(2\sqrt q)=e^{-3/4}/\sqrt{2n}$.
+
+For $n=2q+1$ and odd $x$ with $0<x\le\sqrt n$, $\Pr(S_n=x)\ge\tfrac12\Pr(S_{2q}=x-1)$ and $0\le x-1\le\sqrt{2q}$, so $\Pr(S_n=x)\ge e^{-3/4}/(4\sqrt q)\ge e^{-3/4}/(2\sqrt{2n})$. Negative $x$ follow by symmetry, and $e^{-3/4}/(2\sqrt2)>\tfrac18$.
+\end{proof}
+
+\begin{lemma}[One-sided spread]\label{lem:pz}
+For every $n\ge1$, $\ \Pr(S_n\le-\sqrt n/2)\ge3/32$.
+\end{lemma}
+\begin{proof}
+$\E S_n^2=n$ and $\E S_n^4=3n^2-2n\le3n^2$. For a nonnegative variable $Y$ and $0<\lambda<1$, the Cauchy--Schwarz inequality gives $\Pr(Y\ge\lambda\E Y)\ge(1-\lambda)^2(\E Y)^2/\E Y^2$. With $Y=S_n^2$ and $\lambda=\tfrac14$, $\Pr(S_n^2\ge n/4)\ge\tfrac9{16}\cdot\tfrac13=\tfrac3{16}$. Halve by symmetry.
+\end{proof}
+
+\begin{lemma}\label{lem:mgf}
+For $0<\lambda\le1$, $\cosh\lambda-1\le\lambda^2$. Hence $1+p(\cosh\lambda-1)\le e^{p\lambda^2}$ for $0\le p\le1$.
+\end{lemma}
+\begin{proof}
+$\cosh\lambda-1=\sum_{i\ge1}\lambda^{2i}/(2i)!\le\lambda^2\sum_{i\ge1}1/(2i)!=\lambda^2(\cosh1-1)<\lambda^2$.
+\end{proof}
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{BLM} S. Boucheron, G. Lugosi and P. Massart. \emph{Concentration Inequalities: A Nonasymptotic Theory of Independence}. Oxford University Press, 2013. \href{https://doi.org/10.1093/acprof:oso/9780199535255.001.0001}{doi:10.1093/acprof:oso/9780199535255.001.0001}.
+\bibitem{CR} Y. J. Choe and A. Ramdas. Combining evidence across filtrations. \emph{Journal of the Royal Statistical Society Series B: Statistical Methodology}, 88(4), 1492--1514, 2026. \href{https://doi.org/10.1093/jrsssb/qkag058}{doi:10.1093/jrsssb/qkag058}.
+\bibitem{Cor} A. Corenflos. An iterated-logarithm price of anytime validity for log-optimal e-processes. \href{https://arxiv.org/abs/2611.11874v2}{arXiv:2611.11874v2}, 2026.
+\bibitem{DS} R. Degenne and G. Serr\'e. The optimal rates of sequential testing and bandit identification. \href{https://arxiv.org/abs/2612.05673v1}{arXiv:2612.05673v1}, 2026.
+\bibitem{EP} Evidence Press. \emph{Scientific inference under limits on evidence and measurement}. Collection of papers, 2026. \href{https://doi.org/10.5281/zenodo.24846372}{doi:10.5281/zenodo.24846372}. Paper~9: ``From fixed-sample evidence to optimal stopping''. Paper~10: ``How slowly can sequential evidence accumulate? A compact composite null with an explicit second-order cost''.
+\bibitem{KG} W. M. Koolen and P. Gr\"unwald. Log-optimal anytime-valid E-values. \emph{International Journal of Approximate Reasoning}, 141, 69--82, 2022. \href{https://doi.org/10.1016/j.ijar.2021.09.010}{doi:10.1016/j.ijar.2021.09.010}.
+\bibitem{LRR} M. Larsson, A. Ramdas and J. Ruf. The numeraire e-variable and reverse information projection. \emph{The Annals of Statistics}, 53(3), 1015--1043, 2025. \href{https://doi.org/10.1214/24-AOS2487}{doi:10.1214/24-AOS2487}.
+\bibitem{McD} C. McDiarmid. On the method of bounded differences. In \emph{Surveys in Combinatorics, 1989}, 148--188. Cambridge University Press, 1989. \href{https://doi.org/10.1017/CBO9781107359949.008}{doi:10.1017/CBO9781107359949.008}.
+\bibitem{RRLK} A. Ramdas, J. Ruf, M. Larsson and W. M. Koolen. Testing exchangeability: Fork-convexity, supermartingales and e-processes. \emph{International Journal of Approximate Reasoning}, 141, 83--109, 2022. \href{https://doi.org/10.1016/j.ijar.2021.06.017}{doi:10.1016/j.ijar.2021.06.017}.
+\bibitem{RW} A. Ramdas and R. Wang. Hypothesis Testing with E-values. \emph{Foundations and Trends in Statistics}, 1(1--2), 1--390, 2025. \href{https://doi.org/10.1561/3600000002}{doi:10.1561/3600000002}.
+\bibitem{WSJ} I. Waudby-Smith, R. J. Sandoval and M. I. Jordan. Instance-log-optimality of portfolio-based e-processes and their sequential hypothesis tests. \href{https://arxiv.org/abs/2504.02818v2}{arXiv:2504.02818v2}, 2026.
+\end{thebibliography}
+
+\end{document}

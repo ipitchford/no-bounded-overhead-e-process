@@ -1,0 +1,4 @@
+optimised mode (python -O): True
+deliberately false statement 1 rejected: require(False)
+deliberately false statement 2 rejected: exp(Z) has Snell value 7236292322820869/6350216483686400 (= 1.1395) > 1 at horizon 6, two groups
+SELFTEST PASSED: the checks fail when they should.
